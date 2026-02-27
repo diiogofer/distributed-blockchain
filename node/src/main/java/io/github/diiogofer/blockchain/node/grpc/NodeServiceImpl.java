@@ -1,0 +1,27 @@
+package io.github.diiogofer.blockchain.node.grpc;
+
+import io.github.diiogofer.blockchain.contract.*;
+import io.grpc.stub.StreamObserver;
+import io.github.diiogofer.blockchain.node.domain.NodeState;
+
+public class NodeServiceImpl extends NodeServiceGrpc.NodeServiceImplBase{
+    private final NodeState state;
+
+    public NodeServiceImpl(NodeState state) {
+        this.state = state;
+    }
+
+    @Override
+    public void createWallet(CreateWalletRequest request, StreamObserver<CreateWalletResponse> responseObserver) {
+
+        System.out.println("NodeServiceImpl: createWallet");
+        String userId = request.getUserId();
+        String walletId = request.getWalletId();
+
+        state.createWallet(userId, walletId);
+
+        CreateWalletResponse response = CreateWalletResponse.newBuilder().build();
+        responseObserver.onNext(response);
+        responseObserver.onCompleted();
+    }
+}

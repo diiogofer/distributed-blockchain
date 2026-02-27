@@ -1,8 +1,8 @@
 package io.github.diiogofer.blockchain.client;
 
 import java.util.ArrayList;
-
 import io.github.diiogofer.blockchain.client.grpc.ClientNodeService;
+
 
 public class ClientMain {
 
