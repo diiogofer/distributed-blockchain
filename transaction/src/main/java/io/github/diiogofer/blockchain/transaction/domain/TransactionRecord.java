@@ -1,9 +1,9 @@
 package io.github.diiogofer.blockchain.transaction;
 
-public abstract class Transaction {
+public abstract class TransactionRecord {
     int sequence_number;
 
-    public Transaction(int sequence_number){
+    public TransactionRecord(int sequence_number){
         this.sequence_number = sequence_number;
     }
 
