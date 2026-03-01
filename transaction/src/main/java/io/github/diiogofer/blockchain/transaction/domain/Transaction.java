@@ -1,4 +1,4 @@
-
+package io.github.diiogofer.blockchain.transaction;
 
 public abstract class Transaction {
     int sequence_number;
