@@ -1,6 +1,5 @@
 package io.github.diiogofer.blockchain.node.grpc;
 
-import java.util.LinkedList;
 
 import io.github.diiogofer.blockchain.transaction.domain.*;
 import io.github.diiogofer.blockchain.contract.*;
@@ -12,6 +11,8 @@ import static io.grpc.Status.FAILED_PRECONDITION;
 import static io.grpc.Status.INVALID_ARGUMENT;
 import static io.grpc.Status.NOT_FOUND;
 import static io.grpc.Status.PERMISSION_DENIED;
+
+import java.util.ArrayList;
 
 
 public class NodeServiceImpl extends NodeServiceGrpc.NodeServiceImplBase{
@@ -158,7 +159,7 @@ public class NodeServiceImpl extends NodeServiceGrpc.NodeServiceImplBase{
     public void getBlockchainState(GetBlockchainStateRequest request, StreamObserver<GetBlockchainStateResponse> responseObserver){
         System.out.println("NodeServiceImpl: getBlockchainState");
         
-        LinkedList<TransactionRecord> transactions = state.getBlockchainState(); // get blockchain
+        ArrayList<TransactionRecord> transactions = state.getBlockchainState(); // get blockchain
 
         GetBlockchainStateResponse.Builder builder = GetBlockchainStateResponse.newBuilder();
 
