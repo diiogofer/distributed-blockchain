@@ -1,10 +1,5 @@
 package io.github.diiogofer.blockchain.transaction.domain;
 
-import java.util.LinkedList;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-
-
 import io.github.diiogofer.blockchain.contract.*;
 
 
