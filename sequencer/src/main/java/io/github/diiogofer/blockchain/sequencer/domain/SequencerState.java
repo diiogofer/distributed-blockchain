@@ -3,7 +3,7 @@ package io.github.diiogofer.blockchain.sequencer.domain;
 import java.util.LinkedList;
 
 import io.github.diiogofer.blockchain.contract.Transaction;
-import io.github.diiogofer.blockchain.transaction.*;
+import io.github.diiogofer.blockchain.transaction.domain.*;
 
 public class SequencerState {
 

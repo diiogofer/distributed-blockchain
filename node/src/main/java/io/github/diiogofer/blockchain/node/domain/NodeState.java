@@ -17,7 +17,7 @@ import io.github.diiogofer.blockchain.contract.Status;
 import io.github.diiogofer.blockchain.contract.Transaction;
 import io.github.diiogofer.blockchain.contract.TransferRequest;
 import io.github.diiogofer.blockchain.node.grpc.NodeSequencerService;
-import io.github.diiogofer.blockchain.transaction.*;
+import io.github.diiogofer.blockchain.transaction.domain.*;
 
 public class NodeState {
     
@@ -218,7 +218,9 @@ public class NodeState {
 
             TransactionRecord txRecord = TransactionRecord.transactionToRecord(transaction, next_transaction);
 
-            txRecord.execute(wallets, balances);
+            ExecutionVisitor executor = new ExecutionVisitor(wallets, balances);            
+            txRecord.accept(executor);
+            
             transactions.add(txRecord);
             local_transaction_counter++;
 

@@ -2,7 +2,7 @@ package io.github.diiogofer.blockchain.node.grpc;
 
 import java.util.LinkedList;
 
-import io.github.diiogofer.blockchain.transaction.*;
+import io.github.diiogofer.blockchain.transaction.domain.*;
 import io.github.diiogofer.blockchain.contract.*;
 import io.grpc.stub.StreamObserver;
 import io.github.diiogofer.blockchain.node.domain.NodeState;
