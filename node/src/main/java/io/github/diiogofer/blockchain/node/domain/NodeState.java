@@ -9,10 +9,9 @@ import java.util.regex.Pattern;
 import com.google.protobuf.Internal;
 
 import io.github.diiogofer.blockchain.node.grpc.NodeSequencerService;
-
-import io.github.diiogofer.blockchain.error.InternalResponseStatus;
 import io.github.diiogofer.blockchain.debug.Debug;
 import io.github.diiogofer.blockchain.record.*;
+import io.github.diiogofer.blockchain.status.InternalResponseStatus;
 
 public class NodeState {
     

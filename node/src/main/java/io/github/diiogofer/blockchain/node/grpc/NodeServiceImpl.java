@@ -4,6 +4,7 @@ import io.grpc.stub.StreamObserver;
 import io.github.diiogofer.blockchain.node.domain.NodeState;
 import io.github.diiogofer.blockchain.contract.*;
 import io.github.diiogofer.blockchain.record.*;
+import io.github.diiogofer.blockchain.status.InternalResponseStatus;
 import io.github.diiogofer.blockchain.grpc.*;
 
 import static io.grpc.Status.*;
@@ -11,7 +12,6 @@ import static io.grpc.Status.*;
 import java.util.ArrayList;
 
 import io.github.diiogofer.blockchain.debug.Debug;
-import io.github.diiogofer.blockchain.error.InternalResponseStatus;
 
 public class NodeServiceImpl extends NodeServiceGrpc.NodeServiceImplBase{
     private final NodeState state;

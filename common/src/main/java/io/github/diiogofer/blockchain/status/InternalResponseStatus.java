@@ -1,4 +1,4 @@
-package io.github.diiogofer.blockchain.error;
+package io.github.diiogofer.blockchain.status;
 
 public enum InternalResponseStatus {
     
