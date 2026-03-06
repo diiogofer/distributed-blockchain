@@ -10,7 +10,6 @@
 	<packaging>jar</packaging>
 	<name>${project.artifactId}</name>
 
-	<!-- TODO (a partir daqui) -->
 	<parent>
 		<groupId>io.github.diiogofer</groupId>
 		<artifactId>distributed-blockchain</artifactId>
