@@ -5,6 +5,7 @@ import io.grpc.stub.StreamObserver;
 import io.github.diiogofer.blockchain.contract.*;
 import io.github.diiogofer.blockchain.debug.Debug;
 import io.github.diiogofer.blockchain.sequencer.domain.SequencerState;
+import io.github.diiogofer.blockchain.record.*;
 
 public class SequencerServiceImpl extends SequencerServiceGrpc.SequencerServiceImplBase{
     private final SequencerState state;
@@ -53,5 +54,11 @@ public class SequencerServiceImpl extends SequencerServiceGrpc.SequencerServiceI
         responseObserver.onNext(response);
         responseObserver.onCompleted();
     };
+
+
+
+    
+
+
 
 }

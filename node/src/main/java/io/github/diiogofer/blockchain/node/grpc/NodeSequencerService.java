@@ -3,7 +3,8 @@ package io.github.diiogofer.blockchain.node.grpc;
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
 import io.github.diiogofer.blockchain.contract.*;
-
+import io.github.diiogofer.blockchain.grpc.TransactionToRecord;
+import io.github.diiogofer.blockchain.record.TransactionRecord;
 import io.github.diiogofer.blockchain.debug.Debug;
 
 public class NodeSequencerService {
@@ -67,12 +68,13 @@ public class NodeSequencerService {
 	}
 
 
-	public Transaction deliverTransaction(int next_transaction){
+	public TransactionRecord deliverTransaction(int next_transaction){
 		DeliverTransactionRequest request = DeliverTransactionRequest.newBuilder().setSequenceNumber(next_transaction).build();
 		
 		Debug.log("Sending deliver transaction request to sequencer!\n" + request);
-		
-		return stub.deliverTransaction(request).getTransaction();
+		Transaction transaction = stub.deliverTransaction(request).getTransaction();
+
+		return TransactionToRecord.transactionToRecord(transaction, next_transaction);
 	}
 
 	public void closeChannel(){
