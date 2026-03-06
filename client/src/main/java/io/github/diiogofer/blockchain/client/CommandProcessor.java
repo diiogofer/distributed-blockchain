@@ -1,16 +1,13 @@
 package io.github.diiogofer.blockchain.client;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Pattern;
 
 import io.grpc.StatusRuntimeException;
 import io.github.diiogofer.blockchain.client.grpc.ClientNodeService;
-import io.github.diiogofer.blockchain.contract.Transaction;
 
-import io.github.diiogofer.blockchain.debug.Debug;
 
 public class CommandProcessor {
 
