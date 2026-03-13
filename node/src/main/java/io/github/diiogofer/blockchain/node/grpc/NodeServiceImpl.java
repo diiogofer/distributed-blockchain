@@ -4,12 +4,14 @@ import io.grpc.stub.StreamObserver;
 import io.github.diiogofer.blockchain.node.domain.NodeState;
 import io.github.diiogofer.blockchain.contract.*;
 import io.github.diiogofer.blockchain.record.*;
+import io.github.diiogofer.blockchain.block.*;
 import io.github.diiogofer.blockchain.status.InternalResponseStatus;
 import io.github.diiogofer.blockchain.grpc.*;
 
 import static io.grpc.Status.*;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import io.github.diiogofer.blockchain.debug.Debug;
 
@@ -93,19 +95,23 @@ public class NodeServiceImpl extends NodeServiceGrpc.NodeServiceImplBase{
         
 		Debug.log("\n-----\nNode: Get blockchain state request received!\n" + request);
 
-        ArrayList<TransactionRecord> records = state.getBlockchainState();
+        ArrayList<BlockRecord> blocks = state.getBlockchainState();
 
         GetBlockchainStateResponse.Builder builder = GetBlockchainStateResponse.newBuilder();
 
-        for (TransactionRecord record : records) {
-            Transaction tx = RecordToTransaction.recordToTransaction(record);
-            if(tx == null) continue;
-            builder.addTransactions(tx);
+        for (BlockRecord blockRecord : blocks){
+            List<TransactionRecord> records = blockRecord.getTransactions();
+            
+            for (TransactionRecord record : records) {
+                Transaction tx = RecordToTransaction.recordToTransaction(record);
+                if(tx == null) continue;
+                builder.addTransactions(tx);
+            }
+            
+            GetBlockchainStateResponse response = builder.build();
+            responseObserver.onNext(response);
+            responseObserver.onCompleted();
         }
-
-        GetBlockchainStateResponse response = builder.build();
-        responseObserver.onNext(response);
-        responseObserver.onCompleted();
     }
 
 
