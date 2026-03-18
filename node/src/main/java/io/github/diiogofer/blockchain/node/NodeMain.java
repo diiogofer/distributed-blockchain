@@ -6,6 +6,7 @@ import io.grpc.ServerBuilder;
 import io.github.diiogofer.blockchain.node.domain.NodeState;
 import io.github.diiogofer.blockchain.node.grpc.NodeSequencerService;
 import io.github.diiogofer.blockchain.node.grpc.NodeServiceImpl;
+import io.github.diiogofer.blockchain.node.domain.BlockFetcher;
 
 import io.github.diiogofer.blockchain.debug.Debug;
 import io.grpc.ServerInterceptors;
@@ -73,6 +74,10 @@ public class NodeMain {
 
         NodeState state = new NodeState(sequencer);
         
+        BlockFetcher fetcher = new BlockFetcher(state);
+        fetcher.setDaemon(true);
+        fetcher.start();
+
         final BindableService impl = new NodeServiceImpl(state);
 
         Server server = ServerBuilder.forPort(nodePort)
