@@ -1,10 +1,8 @@
-package io.github.diiogofer.blockchain.block;
+package io.github.diiogofer.blockchain.record;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
-import io.github.diiogofer.blockchain.record.TransactionRecord;
 
 public class BlockRecord {
     private final int blockNumber;

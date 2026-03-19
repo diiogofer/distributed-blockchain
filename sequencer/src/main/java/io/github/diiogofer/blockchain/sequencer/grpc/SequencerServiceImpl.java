@@ -7,7 +7,6 @@ import io.github.diiogofer.blockchain.debug.Debug;
 import io.github.diiogofer.blockchain.grpc.BlockRecordToBlock;
 import io.github.diiogofer.blockchain.grpc.RecordToTransaction;
 import io.github.diiogofer.blockchain.grpc.TransactionToRecord;
-import io.github.diiogofer.blockchain.block.BlockRecord;
 import io.github.diiogofer.blockchain.sequencer.domain.SequencerState;
 import io.github.diiogofer.blockchain.record.*;
 

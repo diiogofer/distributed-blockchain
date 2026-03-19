@@ -4,7 +4,6 @@ import io.grpc.stub.StreamObserver;
 import io.github.diiogofer.blockchain.node.domain.NodeState;
 import io.github.diiogofer.blockchain.contract.*;
 import io.github.diiogofer.blockchain.record.*;
-import io.github.diiogofer.blockchain.block.*;
 import io.github.diiogofer.blockchain.status.InternalResponseStatus;
 import io.github.diiogofer.blockchain.grpc.*;
 

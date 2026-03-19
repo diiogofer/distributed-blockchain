@@ -1,7 +1,7 @@
 package io.github.diiogofer.blockchain.grpc;
 
-import io.github.diiogofer.blockchain.block.BlockRecord;
 import io.github.diiogofer.blockchain.contract.Block;
+import io.github.diiogofer.blockchain.record.BlockRecord;
 import io.github.diiogofer.blockchain.record.TransactionRecord;
 
 public abstract class BlockRecordToBlock {
