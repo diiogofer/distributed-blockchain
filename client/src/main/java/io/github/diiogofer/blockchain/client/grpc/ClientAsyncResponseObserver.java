@@ -4,6 +4,7 @@ import io.grpc.stub.StreamObserver;
 import io.github.diiogofer.blockchain.client.*;
 import io.grpc.StatusRuntimeException;
 import io.github.diiogofer.blockchain.contract.*;
+import io.github.diiogofer.blockchain.debug.Debug;
 
 public class ClientAsyncResponseObserver<Response> implements StreamObserver<Response> {
     
@@ -24,6 +25,7 @@ public class ClientAsyncResponseObserver<Response> implements StreamObserver<Res
             extraOutput = String.valueOf(readResponse.getBalance());
             processor.setLastReadBlock(readResponse.getBlockNumber());
         }
+        Debug.log("\n-----\nClient: Received async response of type: " + response.getClass().getSimpleName() + "!\n");
         processor.concludeOperation(uuid, extraOutput);
     }
 
