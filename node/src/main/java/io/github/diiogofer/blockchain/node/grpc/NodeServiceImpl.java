@@ -8,11 +8,7 @@ import io.github.diiogofer.blockchain.status.InternalResponseStatus;
 import io.github.diiogofer.blockchain.grpc.*;
 
 import static io.grpc.Status.*;
-import io.grpc.Context;
 
-
-import java.io.InputStream;
-import java.security.KeyFactory;
 import java.security.PublicKey;
 import java.security.Signature;
 import java.util.ArrayList;

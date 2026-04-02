@@ -11,11 +11,9 @@ import com.google.protobuf.ByteString;
 import io.github.diiogofer.blockchain.contract.*;
 import io.github.diiogofer.blockchain.debug.Debug;
 import io.github.diiogofer.blockchain.grpc.BlockRecordToBlock;
-import io.github.diiogofer.blockchain.grpc.RecordToTransaction;
 import io.github.diiogofer.blockchain.grpc.TransactionToRecord;
 import io.github.diiogofer.blockchain.sequencer.domain.SequencerState;
 import io.github.diiogofer.blockchain.record.*;
-import java.util.ArrayList;
 
 public class SequencerServiceImpl extends SequencerServiceGrpc.SequencerServiceImplBase{
     private final SequencerState state;

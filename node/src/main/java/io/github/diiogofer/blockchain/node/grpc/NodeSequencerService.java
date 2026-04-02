@@ -8,12 +8,9 @@ import java.security.Signature;
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
 import io.github.diiogofer.blockchain.contract.*;
-import io.github.diiogofer.blockchain.grpc.TransactionToRecord;
 import io.github.diiogofer.blockchain.record.BlockRecord;
-import io.github.diiogofer.blockchain.record.TransactionRecord;
 import io.github.diiogofer.blockchain.grpc.BlockToBlockRecord;
 import io.github.diiogofer.blockchain.debug.Debug;
-import java.util.ArrayList;
 
 public class NodeSequencerService {
 

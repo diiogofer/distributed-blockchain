@@ -3,7 +3,6 @@ package io.github.diiogofer.blockchain.client;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
 import java.security.SignatureException;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
@@ -17,8 +16,6 @@ import io.grpc.StatusRuntimeException;
 
 import io.github.diiogofer.blockchain.client.domain.PendingRequest;
 import io.github.diiogofer.blockchain.client.grpc.ClientNodeService;
-import io.github.diiogofer.blockchain.auth.AuthInfo;
-import javax.management.RuntimeErrorException;
 
 public class CommandProcessor {
 
